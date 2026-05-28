@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>부산 AI·DX 지원사업 문의 포털</title>
+  <script defer src="./xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --soft-bg: #f8fafc;
+      --blue: #1e40af;
+      --blue-dark: #1e3a8a;
+      --sky: #0ea5e9;
+      --slate-950: #020617;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --radius: 8px;
+      --shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--slate-900);
+      font-family: Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .page-header {
+      background: var(--soft-bg);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .container {
+      width: min(100% - 40px, 1024px);
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      padding: 42px 0 38px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--sky);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--slate-900);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.18;
+      font-weight: 900;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .lead {
+      margin: 14px 0 0;
+      color: var(--slate-600);
+      font-size: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      padding: 30px 0 48px;
+    }
+
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .section-head,
+    .list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--slate-900);
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--slate-700);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--slate-900);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input,
+    select {
+      height: 44px;
+      padding: 0 13px;
+    }
+
+    textarea {
+      min-height: 132px;
+      padding: 12px 13px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--slate-400);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      grid-column: 1 / -1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      border-radius: var(--radius);
+      padding: 0 15px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      min-width: 110px;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .list-section {
+      margin-top: 24px;
+      border-radius: var(--radius);
+      background: var(--soft-bg);
+      padding: 24px;
+    }
+
+    .list-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .count {
+      color: var(--slate-600);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn-import,
+    .btn-delete {
+      background: #fff;
+      border-color: var(--slate-300);
+      color: var(--slate-600);
+    }
+
+    .btn-import:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .btn-export {
+      background: var(--slate-950);
+      color: #fff;
+    }
+
+    .btn-export:hover {
+      background: var(--slate-700);
+    }
+
+    .btn-delete {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    .btn-delete:hover {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .status {
+      display: none;
+      margin: 0 0 16px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+
+    .status.is-visible {
+      display: block;
+    }
+
+    .status.success {
+      background: #eff6ff;
+      border-color: #bae6fd;
+      color: var(--blue);
+    }
+
+    .status.error {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .inquiry-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .inquiry-card {
+      min-width: 0;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-meta-wrap {
+      min-width: 0;
+    }
+
+    .meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .meta-text {
+      color: var(--slate-500);
+      font-size: 13px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .card-title {
+      margin: 0;
+      color: var(--slate-900);
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 850;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .card-body {
+      margin: 13px 0 0;
+      color: var(--slate-700);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 40px, 1024px);
+      }
+
+      .header-inner {
+        padding: 34px 0 30px;
+      }
+
+      main {
+        padding-top: 22px;
+      }
+
+      .section-card,
+      .list-section {
+        padding: 18px;
+      }
+
+      .section-head,
+      .list-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-actions,
+      .btn-primary {
+        width: 100%;
+      }
+
+      .list-tools {
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      .card-top {
+        flex-direction: column;
+      }
+
+      .btn-delete {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="container header-inner">
+      <p class="eyebrow">Busan AI·DX Support Desk</p>
+      <h1>부산 AI·DX 지원사업 문의 포털</h1>
+      <p class="lead">지역기업·시민 누구나 부산정보산업진흥원의 지원사업에 문의할 수 있는 창구입니다.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-card" aria-labelledby="form-title">
+      <div class="section-head">
+        <h2 id="form-title">문의 작성</h2>
+        <span class="pill">메모리 등록</span>
+      </div>
+
+      <form id="inquiryForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="category">카테고리</label>
+          <select id="category" name="category">
+            <option>AI·DX 솔루션 도입</option>
+            <option>데이터·클라우드 바우처</option>
+            <option>교육·인재양성 신청</option>
+            <option>스타트업 입주·창업</option>
+            <option>게임·콘텐츠 제작 지원</option>
+            <option>해외진출</option>
+            <option>기타</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="author">이름</label>
+          <input id="author" name="author" type="text" placeholder="홍길동" required>
+        </div>
+
+        <div class="field full">
+          <label for="title">제목</label>
+          <input id="title" name="title" type="text" placeholder="문의 제목을 입력하세요" required>
+        </div>
+
+        <div class="field full">
+          <label for="content">내용</label>
+          <textarea id="content" name="content" rows="5" placeholder="문의 내용을 입력하세요" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">등록하기</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-section" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title">문의 목록</h2>
+        <div class="list-tools">
+          <span id="count" class="count">총 0건</span>
+          <button id="importBtn" class="btn btn-import" type="button">엑셀 불러오기</button>
+          <button id="exportBtn" class="btn btn-export" type="button">엑셀 내보내기</button>
+          <input id="fileInput" class="sr-only" type="file" accept=".xlsx,.xls,.csv">
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status"></p>
+      <div id="inquiryList" class="inquiry-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    const categories = [
+      "AI·DX 솔루션 도입",
+      "데이터·클라우드 바우처",
+      "교육·인재양성 신청",
+      "스타트업 입주·창업",
+      "게임·콘텐츠 제작 지원",
+      "해외진출",
+      "기타"
+    ];
+
+    const now = Date.now();
+    let inquiries = [
+      {
+        category: "AI·DX 솔루션 도입",
+        title: "AI 솔루션 실증 비용 지원 가능한가요?",
+        author: "김하윤",
+        content: "제조 현장에 AI 비전 검사 솔루션을 실증하려고 합니다. PoC 비용이나 전문가 컨설팅 지원이 가능한지 문의드립니다.",
+        createdAt: new Date(now - 1000 * 35).toISOString()
+      },
+      {
+        category: "데이터·클라우드 바우처",
+        title: "데이터 바우처 신청 기간이 언제인가요?",
+        author: "박민재",
+        content: "올해 데이터 구매와 가공 바우처 신청 일정, 제출 서류, 부산 소재 기업 우대 조건이 있는지 알고 싶습니다.",
+        createdAt: new Date(now - 1000 * 60 * 3).toISOString()
+      },
+      {
+        category: "스타트업 입주·창업",
+        title: "센텀 스타트업 입주 자격 문의",
+        author: "이서연",
+        content: "창업 2년 차 AI 서비스 기업입니다. 센텀 지역 입주 공간 신청 자격과 평가 기준을 확인하고 싶습니다.",
+        createdAt: new Date(now - 1000 * 60 * 7).toISOString()
+      },
+      {
+        category: "게임·콘텐츠 제작 지원",
+        title: "Bu:Star 게임 제작비 신청 절차",
+        author: "정도현",
+        content: "인디 게임 프로토타입을 개발 중입니다. Bu:Star 제작비 지원의 신청 단계와 발표 평가 방식이 궁금합니다.",
+        createdAt: new Date(now - 1000 * 60 * 11).toISOString()
+      },
+      {
+        category: "교육·인재양성 신청",
+        title: "AI 활용 교육과정 일정 안내 부탁드립니다",
+        author: "최유진",
+        content: "재직자 대상 생성형 AI 활용 교육과정이 있다면 교육 일정, 장소, 신청 방법을 안내 부탁드립니다.",
+        createdAt: new Date(now - 1000 * 60 * 16).toISOString()
+      }
+    ].map((item, index) => ({ ...item, id: crypto.randomUUID ? crypto.randomUUID() : `seed-${index}-${now}` }));
+
+    const form = document.querySelector("#inquiryForm");
+    const categoryInput = document.querySelector("#category");
+    const authorInput = document.querySelector("#author");
+    const titleInput = document.querySelector("#title");
+    const contentInput = document.querySelector("#content");
+    const count = document.querySelector("#count");
+    const list = document.querySelector("#inquiryList");
+    const importBtn = document.querySelector("#importBtn");
+    const exportBtn = document.querySelector("#exportBtn");
+    const fileInput = document.querySelector("#fileInput");
+    const status = document.querySelector("#status");
+
+    function makeId() {
+      return crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function sortInquiries(items) {
+      return [...items].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+
+    function relativeTime(value) {
+      const diffMs = Date.now() - new Date(value).getTime();
+      const minutes = Math.floor(Math.max(0, diffMs) / 60000);
+      return minutes < 1 ? "방금" : `${minutes}분 전`;
+    }
+
+    function pad(value) {
+      return String(value).padStart(2, "0");
+    }
+
+    function formatDateTime(value) {
+      const date = new Date(value);
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+
+    function formatFileDate(date) {
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    }
+
+    function showStatus(message, type) {
+      status.textContent = message;
+      status.className = `status is-visible ${type}`;
+    }
+
+    function clearStatus() {
+      status.textContent = "";
+      status.className = "status";
+    }
+
+    function render() {
+      const sorted = sortInquiries(inquiries);
+      count.textContent = `총 ${sorted.length}건`;
+      list.replaceChildren(...sorted.map(createCard));
+    }
+
+    function createCard(item) {
+      const card = document.createElement("article");
+      card.className = "inquiry-card";
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+
+      const metaWrap = document.createElement("div");
+      metaWrap.className = "card-meta-wrap";
+
+      const metaLine = document.createElement("div");
+      metaLine.className = "meta-line";
+
+      const category = document.createElement("span");
+      category.className = "pill";
+      category.textContent = item.category;
+
+      const meta = document.createElement("span");
+      meta.className = "meta-text";
+      meta.textContent = `${item.author} · ${relativeTime(item.createdAt)}`;
+
+      const title = document.createElement("h3");
+      title.className = "card-title";
+      title.textContent = item.title;
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "btn btn-delete";
+      deleteButton.type = "button";
+      deleteButton.textContent = "삭제";
+      deleteButton.addEventListener("click", () => {
+        inquiries = inquiries.filter((inquiry) => inquiry.id !== item.id);
+        render();
+      });
+
+      const body = document.createElement("p");
+      body.className = "card-body";
+      body.textContent = item.content;
+
+      metaLine.append(category, meta);
+      metaWrap.append(metaLine, title);
+      top.append(metaWrap, deleteButton);
+      card.append(top, body);
+
+      return card;
+    }
+
+    function normalizeHeader(value) {
+      return String(value || "").trim().toLowerCase().replace(/\s+/g, "");
+    }
+
+    function findValue(row, keys) {
+      const entries = Object.entries(row);
+      for (const key of keys) {
+        const normalizedKey = normalizeHeader(key);
+        const match = entries.find(([entryKey]) => normalizeHeader(entryKey) === normalizedKey);
+        if (match && match[1] !== undefined && match[1] !== null) {
+          return String(match[1]).trim();
+        }
+      }
+      return "";
+    }
+
+    function parseImportedRows(rows) {
+      return rows
+        .map((row) => {
+          const title = findValue(row, ["제목", "title", "subject"]);
+          const author = findValue(row, ["이름", "작성자", "name", "author"]);
+          const content = findValue(row, ["내용", "content", "body", "message"]);
+          const category = findValue(row, ["카테고리", "category"]) || categories[0];
+          const importedDate = findValue(row, ["등록일시", "createdAt", "created_at", "created", "date"]);
+          const parsedDate = importedDate ? new Date(importedDate) : new Date();
+
+          return {
+            id: makeId(),
+            category: categories.includes(category) ? category : category,
+            title,
+            author,
+            content,
+            createdAt: Number.isNaN(parsedDate.getTime()) ? new Date().toISOString() : parsedDate.toISOString()
+          };
+        })
+        .filter((row) => row.title && row.author && row.content);
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let value = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i += 1) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"' && inQuotes && next === '"') {
+          value += '"';
+          i += 1;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === "," && !inQuotes) {
+          row.push(value);
+          value = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (char === "\r" && next === "\n") i += 1;
+          row.push(value);
+          rows.push(row);
+          row = [];
+          value = "";
+        } else {
+          value += char;
+        }
+      }
+
+      if (value || row.length) {
+        row.push(value);
+        rows.push(row);
+      }
+
+      const [headers, ...bodyRows] = rows.filter((item) => item.some((cell) => String(cell).trim()));
+      if (!headers) return [];
+
+      return bodyRows.map((cells) => {
+        return headers.reduce((record, header, index) => {
+          record[header] = cells[index] || "";
+          return record;
+        }, {});
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const title = titleInput.value.trim();
+      const author = authorInput.value.trim();
+      const content = contentInput.value.trim();
+
+      if (!title || !author || !content) {
+        form.reportValidity();
+        return;
+      }
+
+      inquiries.unshift({
+        id: makeId(),
+        category: categoryInput.value,
+        title,
+        author,
+        content,
+        createdAt: new Date().toISOString()
+      });
+
+      form.reset();
+      categoryInput.value = categories[0];
+      clearStatus();
+      render();
+    });
+
+    importBtn.addEventListener("click", () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      try {
+        let rows = [];
+        const isCsv = /\.csv$/i.test(file.name);
+
+        if (isCsv) {
+          rows = parseCsv(await file.text());
+        } else {
+          if (!window.XLSX) {
+            showStatus("엑셀 기능을 불러오지 못했습니다. xlsx.full.min.js 파일을 확인하세요.", "error");
+            fileInput.value = "";
+            return;
+          }
+          const buffer = await file.arrayBuffer();
+          const workbook = XLSX.read(buffer, { type: "array", cellDates: true });
+          const sheet = workbook.Sheets[workbook.SheetNames[0]];
+          rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+        }
+
+        const imported = parseImportedRows(rows);
+        if (!imported.length) {
+          showStatus("불러올 수 있는 문의 데이터가 없습니다. 제목, 이름, 내용 컬럼을 확인하세요.", "error");
+          fileInput.value = "";
+          return;
+        }
+
+        inquiries = sortInquiries([...imported, ...inquiries]);
+        showStatus(`엑셀에서 문의 ${imported.length}건을 불러왔습니다.`, "success");
+        render();
+      } catch (error) {
+        showStatus("엑셀 파일을 읽지 못했습니다. 파일 형식을 확인하세요.", "error");
+      } finally {
+        fileInput.value = "";
+      }
+    });
+
+    exportBtn.addEventListener("click", () => {
+      if (!window.XLSX) {
+        showStatus("엑셀 기능을 불러오지 못했습니다. xlsx.full.min.js 파일을 확인하세요.", "error");
+        return;
+      }
+
+      const sorted = sortInquiries(inquiries);
+      const rows = sorted.map((item) => ({
+        "카테고리": item.category,
+        "제목": item.title,
+        "이름": item.author,
+        "내용": item.content,
+        "등록일시": formatDateTime(item.createdAt)
+      }));
+
+      const worksheet = XLSX.utils.json_to_sheet(rows, { header: ["카테고리", "제목", "이름", "내용", "등록일시"] });
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "문의목록");
+      XLSX.writeFile(workbook, `busan-dx-inquiries-${formatFileDate(new Date())}.xlsx`);
+      showStatus(`문의 ${sorted.length}건을 엑셀로 내보냈습니다.`, "success");
+    });
+
+    setInterval(render, 30000);
+    render();
+  </script>
+</body>
+</html>
